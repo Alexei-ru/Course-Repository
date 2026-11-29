@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "Jxek47/Iw0c=",
+  "dgSpecHash": "WvtrMDufohQ=",
   "success": true,
   "projectFilePath": "C:\\Users\\Alexey\\source\\repos\\Course-Repository\\Sprint_1\\Sprint_1.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Alexey\\.nuget\\packages\\microsoft.aspnetcore.openapi\\11.0.0\\microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512",
-    "C:\\Users\\Alexey\\.nuget\\packages\\microsoft.openapi\\3.11.0\\microsoft.openapi.3.11.0.nupkg.sha512"
+    "C:\\Users\\Alexey\\.nuget\\packages\\microsoft.openapi\\3.11.0\\microsoft.openapi.3.11.0.nupkg.sha512",
+    "C:\\Users\\Alexey\\.nuget\\packages\\scalar.aspnetcore\\3.3.0\\scalar.aspnetcore.3.3.0.nupkg.sha512"
   ],
   "logs": []
 }
