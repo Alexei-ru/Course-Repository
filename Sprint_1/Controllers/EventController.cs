@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Sprint_1.DTO;
 using Sprint_1.Models;
 using Sprint_1.Services.Interfaces;
 
@@ -10,23 +11,23 @@ namespace Sprint_1.Controllers
     {
         readonly IEventService _service = service;
         [HttpGet]
-        public List<Event>? GetEvents()
+        public IActionResult GetEvents()
         {
-            return _service.GetAllEvents();
+            return Ok(_service.GetAllEvents());
         }
         [HttpGet("{index:int}")]
-        public Event? GetEvent(int index)
+        public IActionResult GetEvent(int index)
         {
-            return _service.GetEventById(index);
+            return Ok(_service.GetEventById(index));
         }
         [HttpPost]
-        public IActionResult CreateEvent([FromBody]Event @event)
+        public IActionResult CreateEvent([FromBody]CU_Request @event)
         {
             if(_service.AddEvent(@event))return Created();
             return Conflict(new { message = "Такое же событие уже существует." });
         }
         [HttpPut("{index:int}")]
-        public IActionResult UpdateEvent(int index, [FromBody]Event @event)
+        public IActionResult UpdateEvent(int index, [FromBody]CU_Request @event)
         {
             if(_service.UpdateEvent(index, @event)) return NoContent();
             return NotFound(new { message = "Событие не найдено" });

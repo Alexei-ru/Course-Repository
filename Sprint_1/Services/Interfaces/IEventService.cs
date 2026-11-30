@@ -1,4 +1,5 @@
-﻿using Sprint_1.Models;
+﻿using Sprint_1.DTO;
+using Sprint_1.Models;
 
 namespace Sprint_1.Services.Interfaces
 {
@@ -6,8 +7,8 @@ namespace Sprint_1.Services.Interfaces
     {
         List<Event>? GetAllEvents();
         Event? GetEventById(int id);
-        bool AddEvent(Event @event);
-        bool UpdateEvent(int id, Event @event);
+        bool AddEvent(CU_Request @event);
+        bool UpdateEvent(int id, CU_Request @event);
         bool DeleteEvent(int id);
     }
 }

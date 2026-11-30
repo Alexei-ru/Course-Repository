@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Sprint_1")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9aa60ef2eabbc6776bfa5011844a4458be6a2ed4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2d7300f69bf332e1d6a93224400c49cc49df7732")]
 [assembly: System.Reflection.AssemblyProductAttribute("Sprint_1")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Sprint_1")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
