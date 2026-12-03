@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Components.Web;
-using Sprint_1.DTO;
+﻿using Sprint_1.DTO;
 using Sprint_1.Models;
 using Sprint_1.Services.Interfaces;
 
@@ -7,9 +6,9 @@ namespace Sprint_1.Services
 {
     public class EventService : IEventService
     {
-        private List<Event> events = [];
-        static int currentId = 0;
-        public List<Event> Events { get => events; set => events = value; }
+        private readonly List<Event> events = [];
+        private int currentId = 1;
+        public List<Event> Events { get => events; }
 
         public List<Event> GetAllEvents()
         {
@@ -20,22 +19,23 @@ namespace Sprint_1.Services
             var @event = Events.Find(e => e.Id == id);
             return @event;
         }
-        public bool AddEvent(CU_Request @event)
+        public Event? AddEvent(EventRequest @event)
         {
             if (Events.Any(e =>
                 e.Title == @event.Title &&
                 e.StartAt == @event.StartAt &&
-                e.EndAt == @event.EndAt)) return false;
+                e.EndAt == @event.EndAt &&
+                e.Description == @event.Description)) return null;
             var newEvent = new Event() { EndAt = @event.EndAt, StartAt = @event.StartAt, Title = @event.Title, Description = @event.Description, Id = currentId++ };
             Events.Add(newEvent);
-            return true;
+            return (newEvent);
         }
         public bool DeleteEvent(int id)
         {
             if(Events.RemoveAll(x => x.Id == id) > 0) return true;
             return false;
         }
-        public bool UpdateEvent(int id, CU_Request @event)
+        public bool UpdateEvent(int id, EventRequest @event)
         {
             if (Events.FindIndex(x => x.Id == id) is not -1 and var index)
             {

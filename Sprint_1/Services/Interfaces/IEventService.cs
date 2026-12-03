@@ -5,10 +5,10 @@ namespace Sprint_1.Services.Interfaces
 {
     public interface IEventService
     {
-        List<Event>? GetAllEvents();
+        List<Event> GetAllEvents();
         Event? GetEventById(int id);
-        bool AddEvent(CU_Request @event);
-        bool UpdateEvent(int id, CU_Request @event);
+        Event? AddEvent(EventRequest @event);
+        bool UpdateEvent(int id, EventRequest @event);
         bool DeleteEvent(int id);
     }
 }
